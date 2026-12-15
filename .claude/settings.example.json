@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "clear",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/_kit/after_clear.py\"", "timeout": 5 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/_kit/token_guard.py\"", "timeout": 10 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "mcp__ccd_session_mgmt__clear_session|mcp__ccd_session_mgmt__archive_session",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/_kit/self_close_allow.py\"", "timeout": 5 }] }
+    ]
+  }
+}
